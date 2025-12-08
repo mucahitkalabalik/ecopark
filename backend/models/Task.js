@@ -6,6 +6,7 @@ const TaskSchema = new mongoose.Schema({
   status: { type: String, enum: ['pending','done'], default: 'pending' },
   note: String,
   weekStartDate: Date,
+  date: Date, // Görevin günü (günlük görevler için)
   completedAt: Date,
   attachments: [String] // basit: URL veya path
 });

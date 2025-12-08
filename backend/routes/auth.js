@@ -31,10 +31,16 @@ router.post('/register', async (req, res) => {
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
+    console.log(email, password);
+
+    // Basic input validation to avoid passing undefined to bcrypt
+    if (!email || !password) return res.status(401).json({ message: 'Kullanıcı/şifre hatalı' });
 
     // Kullanıcıyı bul
     const user = await User.findOne({ email });
-    if (!user) return res.status(401).json({ message: 'Kullanıcı/şifre hatalı' });
+    if (!user || !user.passwordHash) return res.status(401).json({ message: 'Kullanıcı/şifre hatalı' });
+    console.log(user,'user bulundu');
+    
 
     // Şifreyi karşılaştır
     const ok = await bcrypt.compare(password, user.passwordHash);
