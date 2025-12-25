@@ -1,34 +1,46 @@
 <template>
   <div>
-    <h2>Görev Şablonları</h2>
-    <v-form @submit.prevent="create">
-      <v-text-field v-model="title" label="Başlık" required />
-      <v-textarea v-model="description" label="Açıklama" />
-      <v-select
-        v-model="departments"
-        :items="departmentOptions"
-        label="Departmanlar"
-        multiple
-        chips
-        clearable
-      />
-      <v-checkbox v-model="isWeekly" label="Haftalık" />
-      <v-btn type="submit" color="primary">Ekle</v-btn>
-    </v-form>
+    <v-row class="mb-4 align-center">
+      <v-col cols="12">
+        <v-sheet class="d-flex align-center pa-3">
+          <v-icon class="me-3" size="36" color="secondary">mdi-file-tree</v-icon>
+          <div><h2 class="mb-0">Şablonlar</h2></div>
+        </v-sheet>
+      </v-col>
+    </v-row>
 
-    <v-list>
-      <v-list-item v-for="t in templates" :key="t._id">
-        <v-list-item-content>
-          <v-list-item-title>{{ t.title }}</v-list-item-title>
-          <v-list-item-subtitle>
-            {{ t.description }}
-            <div v-if="t.departments && t.departments.length" class="mt-1">
-              <small>Departmanlar: {{ t.departments.join(', ') }}</small>
-            </div>
-          </v-list-item-subtitle>
-        </v-list-item-content>
-      </v-list-item>
-    </v-list>
+    <v-card class="pa-4">
+      <v-form @submit.prevent="create">
+        <v-text-field v-model="title" label="Başlık" required />
+        <v-textarea v-model="description" label="Açıklama" />
+        <v-select
+          v-model="departments"
+          :items="departmentOptions"
+          label="Departmanlar"
+          multiple
+          chips
+          clearable
+        />
+        <v-checkbox v-model="isWeekly" label="Haftalık" />
+        <v-btn type="submit" color="primary">Ekle</v-btn>
+      </v-form>
+
+      <v-divider class="my-4" />
+
+      <v-list>
+        <v-list-item v-for="t in templates" :key="t._id">
+          <v-list-item-content>
+            <v-list-item-title>{{ t.title }}</v-list-item-title>
+            <v-list-item-subtitle>
+              {{ t.description }}
+              <div v-if="t.departments && t.departments.length" class="mt-1">
+                <small>Departmanlar: {{ t.departments.join(', ') }}</small>
+              </div>
+            </v-list-item-subtitle>
+          </v-list-item-content>
+        </v-list-item>
+      </v-list>
+    </v-card>
   </div>
 </template>
 

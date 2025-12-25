@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from './stores/auth'
 import Layout from './components/Layout.vue'
@@ -10,6 +10,15 @@ const router = useRouter()
 
 const vuetifyTheme = useTheme()
 const currentTheme = computed(() => vuetifyTheme.global?.name?.value || 'light')
+
+const layout = ref(null)
+
+function toggleNav() {
+  if (!layout.value) return
+  // `drawer` is a ref exposed by Layout.vue
+  // exposed refs are unwrapped on the component proxy, toggle boolean directly
+  layout.value.drawer = !layout.value.drawer
+}
 
 function onClick () {
   const name = vuetifyTheme.global?.name?.value || 'light'
@@ -23,20 +32,10 @@ function logout () {
 </script>
 
 <template>
-  <Layout>
+  <Layout ref="layout">
     <template #actions>
-      <v-btn 
-        :prepend-icon="currentTheme === 'light' ? 'mdi-weather-sunny' : 'mdi-weather-night'" 
-        text 
-        slim 
-        @click="onClick"
-      />
-      <v-btn 
-        v-if="auth.isAuthenticated" 
-        text 
-        @click="logout"
-      >
-        Çıkış
+      <v-btn icon text @click="toggleNav" title="Toggle navigation">
+        <v-icon>mdi-menu</v-icon>
       </v-btn>
     </template>
 

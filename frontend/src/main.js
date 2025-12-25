@@ -19,6 +19,29 @@ const vuetify = createVuetify({
     aliases,
     sets: { mdi },
   },
+  theme: {
+    defaultTheme: 'light',
+    themes: {
+      light: {
+        colors: {
+          background: '#FFFFFF',
+          surface: '#FFFFFF',
+          primary: '#1867C0',
+          secondary: '#DE802B',
+          'on-primary': '#FFFFFF',
+        },
+      },
+      dark: {
+        colors: {
+          background: '#000000',
+          surface: '#121212',
+          primary: '#90CAF9',
+          secondary: '#DE802B',
+          'on-primary': '#000000',
+        },
+      },
+    },
+  },
 })
 
 const app = createApp(App)

@@ -1,62 +1,63 @@
 <template>
   <div>
-    <v-row>
-      <v-col>
-        <h2>Görevler</h2>
-      </v-col>
+  <v-row class="mb-4 align-center">
+    <v-col cols="12">
+      <v-sheet class="d-flex align-center pa-3">
+        <v-icon class="me-3" size="36" color="secondary">mdi-clipboard-check</v-icon>
+        <div><h2 class="mb-0">Görevler</h2></div>
+      </v-sheet>
+    </v-col>
+  </v-row>
+
+  <v-card class="elevation-8">
+    <v-row class="mb-3" v-if="isAdmin">
+      <!-- <v-col cols="4" lg="4" class="my-2">
+            <v-btn color="primary" @click="load">Yenile</v-btn>
+          </v-col> -->
+          <v-col cols="4" lg="10" offset-lg="1" class="mt-10">
+            <v-card class=" my-5 elevation-8">
+              <v-card-title class="text-center">
+                   Tarihler Arasında Görevleri Oluştur
+              </v-card-title>
+            </v-card>
+          <v-card class="pa-3 mb-4 elevation-8">
+            <v-row>
+              <v-col cols="6" lg="6">
+                  <v-text-field v-model="startDate" label="Başlangıç tarihi" type="date" />
+              </v-col>
+              <v-col cols="6" lg="6">
+                  <v-text-field v-model="endDate" label="Bitiş tarihi" type="date" />
+              </v-col>
+              <v-col cols="6" lg="6">
+                <v-select :items="templatesList" item-title="title" item-value="_id" v-model="selectedTemplate" label="Şablon seç" clearable />
+              </v-col>
+            
+                <!-- <v-col cols="4" lg="12" class="d-flex align-center">
+                  <v-btn text @click="applyFilter">Görevleri Ara (Aralıktaki görevleri göster)</v-btn>
+                </v-col> -->
+                <v-col cols="6" lg="6">
+                  <v-select v-model="selectedUserIds" :items="usersList" item-title="name" item-value="_id" label="Kullanıcıları seç (opsiyonel)" multiple clearable small-chips />
+                </v-col>
+                <v-col cols="6">
+                  <v-textarea v-model="rangeNote" label="Not (opsiyonel)" rows="2" />
+                </v-col>
+            <v-col cols="4" v-if="genError || genSuccess">
+              <div v-if="genError" class="red--text">{{ genError }}</div>
+              <div v-if="genSuccess" class="green--text">{{ genSuccess }}</div>
+            </v-col>
+              <v-col cols="6" lg="6" class="d-flex align-center justify-center">
+                <v-btn color="primary" @click="generateWeekly" :loading="genLoading">Oluştur</v-btn>
+              </v-col>
+            </v-row>
+          </v-card>
+        </v-col>
+        <!-- single-task card removed: creation is managed via the date-range area below -->
     </v-row>
 
-    <v-row class="mb-3">
-      <v-col cols="12" sm="4">
-        <v-btn color="primary" @click="load">Yenile</v-btn>
-      </v-col>
-
-      <v-col cols="12" sm="8" v-if="isAdmin">
-        <v-row>
-          <v-col cols="12" sm="5">
-            <v-select :items="usersList" item-title="name" item-value="_id" v-model="selectedUser" label="Kullanıcı seç (admin)" clearable />
-          </v-col>
-          <v-col cols="12" sm="3">
-            <v-text-field v-model="weekStartDate" label="Hafta başlangıç tarihi" type="date" />
-          </v-col>
-          <v-col cols="12" sm="4" class="d-flex align-center">
-            <v-btn color="secondary" @click="generateWeekly" :loading="genLoading">Haftalık Oluştur</v-btn>
-            <v-spacer />
-            <v-btn text @click="selectedUser = null; load()">Tümü</v-btn>
-          </v-col>
-        </v-row>
-        <v-alert v-if="genError" type="error" dense class="mt-2">{{ genError }}</v-alert>
-        <v-alert v-if="genSuccess" type="success" dense class="mt-2">{{ genSuccess }}</v-alert>
-      </v-col>
-      <v-col cols="12" sm="12">
-        <v-card class="pa-3 mb-4">
-          <h3>Yeni Görev Oluştur</h3>
-          <v-row>
-            <v-col cols="12" sm="4">
-              <v-select :items="templatesList" item-title="title" item-value="_id" v-model="newTask.templateId" label="Şablon" required />
-            </v-col>
-            <v-col cols="12" sm="4" v-if="isAdmin">
-              <v-select :items="usersList" item-title="name" item-value="_id" v-model="newTask.userId" label="Atanacak kullanıcı" clearable />
-            </v-col>
-            <v-col cols="12" sm="3">
-              <v-text-field v-model="newTask.date" label="Görev günü" type="date" />
-            </v-col>
-            <v-col cols="12" sm="1" class="d-flex align-center">
-              <v-btn color="primary" @click="createTask" :loading="creating">Oluştur</v-btn>
-            </v-col>
-            <v-col cols="12">
-              <v-textarea v-model="newTask.note" label="Not (opsiyonel)" rows="2" />
-            </v-col>
-          </v-row>
-          <v-alert v-if="createError" type="error" dense class="mt-2">{{ createError }}</v-alert>
-        </v-card>
-      </v-col>
-    </v-row>
-
-    <v-row>
-      <v-col cols="12">
+    <v-row v-if="!isAdmin">
+      <v-col cols="4">
         <div v-for="(dayTasks, day) in groupedTasks" :key="day" class="mb-4">
-          <h4>{{ day }}</h4>
+          <h4>Görevler</h4>
           <v-list two-line>
             <v-list-item v-for="t in dayTasks" :key="t._id">
               <v-list-item-content>
@@ -89,6 +90,7 @@
         </div>
       </v-col>
     </v-row>
+  </v-card>
   </div>
 </template>
 
@@ -101,29 +103,36 @@ const tasks = ref([])
 const usersList = ref([])
 const templatesList = ref([])
 const selectedUser = ref(null)
-const weekStartDate = ref('')
+const startDate = ref('')
+const endDate = ref('')
+const selectedUserIds = ref([])
+const selectedTemplate = ref(null)
+const rangeNote = ref('')
 const genLoading = ref(false)
 const genError = ref('')
 const genSuccess = ref('')
-const creating = ref(false)
-const createError = ref('')
-
-const newTask = ref({ templateId: null, userId: null, weekStartDate: '', date: '', note: '' })
+// single-task creation removed; creation via date-range
 
 const auth = useAuthStore()
 const isAdmin = computed(() => auth.user?.role === 'admin')
 
 async function load() {
   try {
-    let url = '/tasks'
-    if (isAdmin.value && selectedUser.value) {
-      url += `?userId=${selectedUser.value}`
-    }
-    const res = await api.get(url)
+    const url = '/tasks'
+    const params = {}
+    if (isAdmin.value && selectedUser.value) params.userId = selectedUser.value
+    if (startDate.value) params.dateStart = startDate.value
+    if (endDate.value) params.dateEnd = endDate.value
+    const res = await api.get(url, { params })
     tasks.value = res.data
   } catch (err) {
     console.error(err)
   }
+}
+
+function applyFilter() {
+  // simple wrapper to reload tasks with current date-range
+  load()
 }
 
 async function loadUsers() {
@@ -144,43 +153,25 @@ async function loadTemplates() {
   }
 }
 
-async function createTask() {
-  createError.value = ''
-  if (!newTask.value.templateId) {
-    createError.value = 'Şablon seçin.'
-    return
-  }
-  if (!newTask.value.date) {
-    createError.value = 'Gün seçin.'
-    return
-  }
-  // if admin not assigning, backend will set userId to current user
-  creating.value = true
-  try {
-    const body = { templateId: newTask.value.templateId, userId: newTask.value.userId, weekStartDate: newTask.value.weekStartDate, date: newTask.value.date, note: newTask.value.note }
-    await api.post('/tasks', body)
-    // reset
-    newTask.value = { templateId: null, userId: null, weekStartDate: '', date: '', note: '' }
-    await load()
-  } catch (err) {
-    createError.value = err.response?.data?.message || err.message
-  } finally {
-    creating.value = false
-  }
-}
+// single-task creation removed; use date-range UI instead
 
 async function generateWeekly() {
   genError.value = ''
   genSuccess.value = ''
-  if (!weekStartDate.value) {
-    genError.value = 'Lütfen hafta başlangıç tarihini seçin.'
+  if (!startDate.value || !endDate.value) {
+    genError.value = 'Lütfen başlangıç ve bitiş tarihlerini seçin.'
     return
   }
   genLoading.value = true
   try {
-    const body = { weekStartDate: weekStartDate.value }
+    const body = { startDate: startDate.value, endDate: endDate.value }
+    if (selectedUserIds.value && selectedUserIds.value.length) body.userIds = selectedUserIds.value
+    if (selectedTemplate.value) body.templateIds = [selectedTemplate.value]
+    if (rangeNote.value) body.note = rangeNote.value
     const res = await api.post('/tasks/generate-weekly', body)
-    genSuccess.value = `Oluşturuldu: ${res.data.createdCount || 0} görev`;
+    const created = res.data.createdCount || 0
+    const skipped = res.data.skippedCount || 0
+    genSuccess.value = `Oluşturuldu: ${created} görev` + (skipped ? ` — Atlandı: ${skipped}` : '')
     await load()
   } catch (err) {
     genError.value = err.response?.data?.message || err.message

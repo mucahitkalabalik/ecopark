@@ -7,9 +7,10 @@ const UserSchema = new mongoose.Schema({
   passwordHash: { type: String, required: true },
   role: {
     type: String,
-    enum: ["admin", "kasiyer", "depo", "satis"],
+    enum: ["admin", "kasiyer", "depo", "satis", "yonetici", "patron"],
     default: "kasiyer",
   },
+  managerId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
   createdAt: { type: Date, default: Date.now },
 });
 
