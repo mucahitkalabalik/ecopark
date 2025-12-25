@@ -28,9 +28,18 @@ app.use('/api/stock-issues', stockRoutes);
 app.use('/api/brands', brandRoutes);
 
 const PORT = process.env.PORT || 4000;
-mongoose.connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
-.then(() => {
-  console.log('MongoDB bağlı');
-  app.listen(PORT, () => console.log(`Server ${PORT} portunda`));
-})
-.catch(err => console.error('Mongo bağlanamadı', err));
+const mongoUri = process.env.MONGO_URI;
+if (!mongoUri) {
+  console.error('MONGO_URI environment variable is not set.');
+  process.exit(1);
+}
+
+mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 10000 })
+  .then(() => {
+    console.log('MongoDB bağlı');
+    app.listen(PORT, () => console.log(`Server ${PORT} portunda`));
+  })
+  .catch(err => {
+    console.error('Mongo bağlanamadı', err);
+    // keep process alive for platform to show logs; optionally exit
+  });
