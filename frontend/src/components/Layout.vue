@@ -144,7 +144,12 @@
     </v-app-bar>
 
     <!-- MOBILE DRAWER -->
+     <v-btn
+     to="/stock-report"
+      v-if="auth.isAuthenticated && ['satis'].includes(auth.user?.role)"
+     >stok bildir</v-btn>
     <v-navigation-drawer
+     v-if="auth.isAuthenticated && ['kasiyer','depo'].includes(auth.user?.role)"
       v-model="drawer"
       temporary
       class="d-md-none"
@@ -160,7 +165,7 @@
         </v-list-item>
 
         <v-list-item
-          v-if="auth.isAuthenticated && ['kasiyer','depo','satis'].includes(auth.user?.role)"
+          v-if="auth.isAuthenticated && ['kasiyer','depo',].includes(auth.user?.role)"
           to="/stock-report"
           tag="router-link"
           prepend-icon="mdi-warehouse"
