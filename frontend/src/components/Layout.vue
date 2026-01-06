@@ -121,7 +121,14 @@
     </div>
 
     <!-- MOBILE APP BAR -->
-    <v-app-bar app class="px-3 d-md-none">
+    <v-app-bar
+      app
+      class="px-3 d-md-none"
+      v-if="
+        auth.isAuthenticated &&
+        ['admin', 'yonetici', 'patron'].includes(auth.user?.role)
+      "
+    >
       <v-btn icon @click="drawer = !drawer">
         <v-icon>mdi-menu</v-icon>
       </v-btn>
