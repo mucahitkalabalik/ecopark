@@ -1,20 +1,28 @@
 <template>
   <v-app>
     <!-- DESKTOP LEFT NAV -->
+    <v-btn
+      to="/stock-report"
+      v-if="auth.isAuthenticated && ['satis'].includes(auth.user?.role)"
+      >stok bildir</v-btn
+    >
     <v-navigation-drawer
+      v-if="
+        auth.isAuthenticated &&
+        ['admin', 'yonetici', 'patron'].includes(auth.user?.role)
+      "
       v-model="drawer"
       width="260"
       :mini-variant="mini"
       class="d-none d-md-flex"
-      style="display:flex;flex-direction:column;"
+      style="display: flex; flex-direction: column"
     >
       <v-list>
         <v-list-item>
-
           <v-list-item-content v-if="!mini" class="d-flex">
-           <v-icon class="mr-3" large color="secondary">mdi-leaf</v-icon>  <v-list-item-title class="text-h6">ECOPARK PANEL</v-list-item-title>
+            <v-icon class="mr-3" large color="secondary">mdi-leaf</v-icon>
+            <v-list-item-title class="text-h6">ECOPARK PANEL</v-list-item-title>
           </v-list-item-content>
-
         </v-list-item>
 
         <v-divider />
@@ -29,7 +37,10 @@
         </v-list-item>
 
         <v-list-item
-          v-if="auth.isAuthenticated && ['kasiyer','depo','satis'].includes(auth.user?.role)"
+          v-if="
+            auth.isAuthenticated &&
+            ['kasiyer', 'depo', 'satis'].includes(auth.user?.role)
+          "
           to="/stock-report"
           tag="router-link"
           prepend-icon="mdi-warehouse"
@@ -56,7 +67,10 @@
         </v-list-item>
 
         <v-list-item
-          v-if="auth.isAuthenticated && ['admin','yonetici','patron'].includes(auth.user?.role)"
+          v-if="
+            auth.isAuthenticated &&
+            ['admin', 'yonetici', 'patron'].includes(auth.user?.role)
+          "
           to="/stock-issues"
           tag="router-link"
           prepend-icon="mdi-clipboard-list"
@@ -92,7 +106,7 @@
         </v-list-item>
       </v-list>
 
-      <div style="margin-top:auto;padding:12px;">
+      <div style="margin-top: auto; padding: 12px">
         <v-divider />
         <v-btn text color="error" block @click="doLogout">
           <v-icon left>mdi-logout</v-icon>
@@ -100,9 +114,9 @@
         </v-btn>
       </div>
     </v-navigation-drawer>
-    
+
     <v-divider class="d-none d-md-flex" />
-    <div class="d-none d-md-flex" style="flex-direction:column;">
+    <div class="d-none d-md-flex" style="flex-direction: column">
       <v-spacer />
     </div>
 
@@ -115,21 +129,29 @@
       <v-spacer />
       <v-menu>
         <template #activator="{ props }">
-          <v-btn icon v-bind="props" style="margin:5px 5px 0 5px">
+          <v-btn icon v-bind="props" style="margin: 5px 5px 0 5px">
             <v-icon>mdi-dots-vertical</v-icon>
           </v-btn>
         </template>
         <v-list>
           <v-list-item v-if="auth.isAuthenticated">
             <v-list-item-content>
-              <v-list-item-title class="text-subtitle-1">{{ auth.user?.name }}</v-list-item-title>
-              <v-list-item-subtitle class="text-caption">{{ auth.user?.role }}</v-list-item-subtitle>
+              <v-list-item-title class="text-subtitle-1">{{
+                auth.user?.name
+              }}</v-list-item-title>
+              <v-list-item-subtitle class="text-caption">{{
+                auth.user?.role
+              }}</v-list-item-subtitle>
             </v-list-item-content>
           </v-list-item>
           <v-divider />
           <v-list-item @click="toggleTheme">
             <v-list-item-icon>
-              <v-icon>{{ currentTheme === 'light' ? 'mdi-weather-sunny' : 'mdi-weather-night' }}</v-icon>
+              <v-icon>{{
+                currentTheme === "light"
+                  ? "mdi-weather-sunny"
+                  : "mdi-weather-night"
+              }}</v-icon>
             </v-list-item-icon>
             <v-list-item-title>Tema değiştir</v-list-item-title>
           </v-list-item>
@@ -144,12 +166,11 @@
     </v-app-bar>
 
     <!-- MOBILE DRAWER -->
-     <v-btn
-     to="/stock-report"
-      v-if="auth.isAuthenticated && ['satis'].includes(auth.user?.role)"
-     >stok bildir</v-btn>
+
     <v-navigation-drawer
-     v-if="auth.isAuthenticated && ['kasiyer','depo'].includes(auth.user?.role)"
+      v-if="
+        auth.isAuthenticated && ['kasiyer', 'depo'].includes(auth.user?.role)
+      "
       v-model="drawer"
       temporary
       class="d-md-none"
@@ -165,7 +186,10 @@
         </v-list-item>
 
         <v-list-item
-          v-if="auth.isAuthenticated && ['kasiyer','depo',].includes(auth.user?.role)"
+          v-if="
+            auth.isAuthenticated &&
+            ['kasiyer', 'depo'].includes(auth.user?.role)
+          "
           to="/stock-report"
           tag="router-link"
           prepend-icon="mdi-warehouse"
@@ -192,7 +216,10 @@
         </v-list-item>
 
         <v-list-item
-          v-if="auth.isAuthenticated && ['admin','yonetici','patron'].includes(auth.user?.role)"
+          v-if="
+            auth.isAuthenticated &&
+            ['admin', 'yonetici', 'patron'].includes(auth.user?.role)
+          "
           to="/stock-issues"
           tag="router-link"
           prepend-icon="mdi-clipboard-list"
@@ -227,7 +254,7 @@
           Raporlama
         </v-list-item>
       </v-list>
-      <div style="margin-top:auto;padding:12px;">
+      <div style="margin-top: auto; padding: 12px">
         <v-divider />
         <v-btn text color="error" block @click="doLogout">
           <v-icon left>mdi-logout</v-icon>
@@ -236,11 +263,16 @@
       </div>
     </v-navigation-drawer>
     <v-btn class="mt-2 ml-2" icon @click="drawer = !drawer">
-        <v-icon>mdi-menu</v-icon>
-      </v-btn>
+      <v-icon>mdi-menu</v-icon>
+    </v-btn>
     <!-- DESKTOP TOP BAR (left menu button + dropdown) -->
 
-    <v-sheet v-if="auth.isAuthenticated" class="pa-3 mb-3 d-flex align-center" elevation="0" style="border-bottom:1px solid rgba(0,0,0,0.04);">
+    <v-sheet
+      v-if="auth.isAuthenticated"
+      class="pa-3 mb-3 d-flex align-center"
+      elevation="0"
+      style="border-bottom: 1px solid rgba(0, 0, 0, 0.04)"
+    >
       <v-icon class="me-3" color="secondary">mdi-account-circle</v-icon>
       <div>
         <div class="text-subtitle-1">{{ auth.user?.name }}</div>
@@ -249,7 +281,7 @@
     </v-sheet>
 
     <!-- MAIN CONTENT -->
-    <v-main style="--v-layout-top: 0px;">
+    <v-main style="--v-layout-top: 0px">
       <v-container fluid>
         <slot />
       </v-container>
@@ -260,31 +292,32 @@
 <script setup>
 import { ref, computed } from "vue";
 import { useAuthStore } from "../stores/auth";
-import { useRouter } from 'vue-router'
-import { useTheme } from 'vuetify'
+import { useRouter } from "vue-router";
+import { useTheme } from "vuetify";
 
 const auth = useAuthStore();
-const router = useRouter()
+const router = useRouter();
 const drawer = ref(true);
 const mini = ref(false);
-const isAdmin = computed(() => auth.user?.role === 'admin');
+const isAdmin = computed(() => auth.user?.role === "admin");
 
-const vuetifyTheme = useTheme()
-const currentTheme = computed(() => vuetifyTheme.global?.name?.value || 'light')
+const vuetifyTheme = useTheme();
+const currentTheme = computed(
+  () => vuetifyTheme.global?.name?.value || "light"
+);
 
 function toggleTheme() {
-  const name = vuetifyTheme.global?.name?.value || 'light'
-  vuetifyTheme.global.name.value = name === 'light' ? 'dark' : 'light'
+  const name = vuetifyTheme.global?.name?.value || "light";
+  vuetifyTheme.global.name.value = name === "light" ? "dark" : "light";
 }
 
 function doLogout() {
-  auth.logout()
-  router.push('/login')
+  auth.logout();
+  router.push("/login");
 }
 
 // expose reactive state so parent can toggle the drawer
-defineExpose({ drawer, mini })
+defineExpose({ drawer, mini });
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>
