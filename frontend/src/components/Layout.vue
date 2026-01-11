@@ -1,11 +1,7 @@
 <template>
   <v-app>
     <!-- DESKTOP LEFT NAV -->
-    <v-btn
-      to="/stock-report"
-      v-if="auth.isAuthenticated && ['satis'].includes(auth.user?.role)"
-      >stok bildir</v-btn
-    >
+    <!-- stok bildir butonu kaldırıldı, menü tıklanabilirliği düzeltildi -->
     <v-navigation-drawer
       v-if="
         auth.isAuthenticated &&
@@ -116,7 +112,10 @@
     </v-navigation-drawer>
 
     <v-divider class="d-none d-md-flex" />
-    <div class="d-none d-md-flex" style="flex-direction: column">
+    <div class="d-none d-md-flex align-center" style="flex-direction: row; height: 56px;">
+      <v-btn icon class="d-none d-md-inline-flex" @click="drawer = !drawer" style="margin-left: 8px;">
+        <v-icon>mdi-menu</v-icon>
+      </v-btn>
       <v-spacer />
     </div>
 
@@ -126,7 +125,7 @@
       class="px-3 d-md-none"
       v-if="
         auth.isAuthenticated &&
-        ['admin', 'yonetici', 'patron'].includes(auth.user?.role)
+        ['admin', 'yonetici', 'patron','satis'].includes(auth.user?.role)
       "
     >
       <v-btn icon @click="drawer = !drawer">
@@ -175,9 +174,7 @@
     <!-- MOBILE DRAWER -->
 
     <v-navigation-drawer
-      v-if="
-        auth.isAuthenticated && ['kasiyer', 'depo'].includes(auth.user?.role)
-      "
+      v-if="auth.isAuthenticated"
       v-model="drawer"
       temporary
       class="d-md-none"
@@ -193,10 +190,7 @@
         </v-list-item>
 
         <v-list-item
-          v-if="
-            auth.isAuthenticated &&
-            ['kasiyer', 'depo'].includes(auth.user?.role)
-          "
+          v-if="auth.isAuthenticated && ['kasiyer', 'depo', 'satis'].includes(auth.user?.role)"
           to="/stock-report"
           tag="router-link"
           prepend-icon="mdi-warehouse"
@@ -223,10 +217,7 @@
         </v-list-item>
 
         <v-list-item
-          v-if="
-            auth.isAuthenticated &&
-            ['admin', 'yonetici', 'patron'].includes(auth.user?.role)
-          "
+          v-if="auth.isAuthenticated && ['admin', 'yonetici', 'patron'].includes(auth.user?.role)"
           to="/stock-issues"
           tag="router-link"
           prepend-icon="mdi-clipboard-list"
@@ -269,9 +260,7 @@
         </v-btn>
       </div>
     </v-navigation-drawer>
-    <v-btn class="mt-2 ml-2" icon @click="drawer = !drawer">
-      <v-icon>mdi-menu</v-icon>
-    </v-btn>
+    <!-- Menü butonu mobilde app-bar içinde zaten var, tekrar eklenmesine gerek yok -->
     <!-- DESKTOP TOP BAR (left menu button + dropdown) -->
 
     <v-sheet
